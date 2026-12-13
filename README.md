@@ -4,17 +4,11 @@ MADLABZ OS 2.15 is a drop-in replacement OS with 50+ stability improvements and 
 
 To report issues go to [GitHub Issues](../../issues).
 
----
-
 ![MADLABZ OS 2.15 for Akai S5000/S6000](assets/Madlabz_ak56.jpg)
-
----
 
 ## AI Disclaimer
 
 If you doesn't want to touch anything created with AI with a 10 foot pole then you may skip this project. AI was used to assist with reverse engineering the code. However, all architecture decisions were mine. If there are bugs in the code then it's on me because I didn't test it enough. 
-
----
 
 ## Download & Updating your hardware sampler
 
@@ -102,15 +96,14 @@ Reading another machine's or an old library disk was where the OS was most fragi
 | **Byte-exact** — compiled to machine code identical to stock OS          | 5,862 | 97.0% |
 | **Logic-exact** — instruction for instruction except register allocation |   180 | 2.98% |
 | **Benign divergence** — minimal differences in compiled code             |     2 | 0.03% |
-|
 
 The whole reconstruction is tested extensively with a 4074 test suite against the stock Akai OS.
 
-| Test coverage            | %     |
-|--------------------------|-------|
-| Functions** executed     | 100%  |
-| Instructions** executed  | 98.5% |
-| Branches** all condtions | 97.0% |
+| Test coverage          | %     |
+|------------------------|-------|
+| Functions executed     | 100%  |
+| Instructions executed  | 98.5% |
+| Branches all condtions | 97.0% |
 
 ## Fun facts 
 
@@ -118,7 +111,7 @@ The whole reconstruction is tested extensively with a 4074 test suite against th
 - I created a dedicated handbook with 95 idioms to help recreate the source code forms that made for byte/logic-exact code
 - I went through ~60 watcom builds with every possible version I could find to match the one Akai used (and even then it required some patches)
 - The compiler had to run on dosbox with specific memory settings to match the original compiler flush settings
-- I even found evidence that someone hand-edited the compiled code by hand-removing functions but leaving their prologues
+- I even found evidence that someone hand-edited the compiled code by removing functions but leaving their prologues
 - C++ went through compilation to C first and then to assembler. 
 - During the reconstruction 94 stock OS bugs were identified.
 
@@ -128,8 +121,6 @@ In case you have questions:
 - **You found 94 but only fixed 50 bugs?** — Well, after 30 years some bugs become permanent features. I intentionally didn't want to change the sound engine, playback behavior.
 - **Why no new features?** — I decided to release maintenance release first. Designing useful new features is laborious process on its own but the work already started.
 - **When V3 is comming** — No dates yet but certainly in 2027. 
-
----
 
 ## Documentation
 
