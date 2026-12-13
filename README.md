@@ -6,6 +6,10 @@ To report issues go to [GitHub Issues](../../issues).
 
 ---
 
+![MADLABZ OS 2.15 for Akai S5000/S6000](assets/Madlabz_ak56.jpg)
+
+---
+
 ## AI Disclaimer
 
 If you doesn't want to touch anything created with AI with a 10 foot pole then you may skip this project. AI was used to assist with reverse engineering the code. However, all architecture decisions were mine. If there are bugs in the code then it's on me because I didn't test it enough. 
