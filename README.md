@@ -32,58 +32,58 @@ the effect is in plain terms and the name in parentheses is the internal handle,
 strike any individual line if you want to trim the set. Nothing here touches the sound
 engine, timing or playback, and files/SysEx still round-trip with stock 2.14.
 
-### 1 · Importing files from other samplers — E-mu EIII/EIV, Roland, Akai S1000/S3000, AKP *(14 fixes)*
+### Importing files from other samplers — E-mu, Roland, Akai S1000/S3000, AKP *(14 fixes)*
 Reading another machine's or an old library disk was where the OS was most fragile: a truncated or foreign file could crash outright or load garbage. 
 
-- **Foreign program with no keygroups no longer crashes the machine** — it used to write into system memory corrupting the machine state
-- **E-mu banks with a corrupt or unterminated table no longer read past the file** — stops wrong sample/program counts and garbage positions.
-- **Half-failed E-mu stereo load is no longer silently reported as OK**, and an empty header no longer sizes memory off a stale value.
-- **E-mu fine-tuning imports at the right pitch** — extreme fine-tune values used to wrap to the wrong semitone/direction.
-- **Corrupt Akai file name now skips decoding bad characters** — the file still appears and loads correctly
-- **Failed sample-header read no longer uses up a file slot** — no longer exhausting the 128-file table.
+- Foreign program with no keygroups no longer crashes the machine — it used to write into system memory corrupting the machine state
+- E-mu banks with a corrupt or unterminated table no longer read past the file — stops wrong sample/program counts and garbage positions.
+- Half-failed E-mu stereo load is no longer silently reported as OK, and an empty header no longer sizes memory off a stale value.
+- E-mu fine-tuning imports at the right pitch — extreme fine-tune values used to wrap to the wrong semitone/direction.
+- Corrupt Akai file name now skips decoding bad characters — the file still appears and loads correctly
+- Failed sample-header read no longer uses up a file slot — no longer exhausting the 128-file table.
 
-### 2 · File storage, disk operations *(15 fixes)*
-- **Bad SCSI command during SAVE should no longer HALT the machine** A filesystem bug could freeze **SAVE SAMPLE** on certain cards/drives and leave the card scrambled.
-- **Failing drive or volume scan no longer spins forever** at start-up or on media insert.
-- **Writing to a full root directory correctly shows a disk error instead of success**
-- **Failed file-open reports a clean error instead of crashing**
-- **Fixed stale byte used on Read error on a CD-ROM or a DOS directory** — cosmetic
-- **Fixed directory cache overflow** that could potentially cause a crash when deleting or renaming a MULTI on disk
-- **Formatting clears the whole FAT** — certain disk sizes used to leave a few stale bytes in the last entry.
-- **Foreign FAT32 / MO disks report their free space correctly** instead of reading past the sector.
-- **Long filename over a disk-API request no longer overruns its buffer.**
-- **Saving a stereo sample to floppy no longer fails with a bogus copy error.**
-- **Unusual SCSI transfers and a USB open with no file now return a defined result** instead of a leftover value.
+### File storage, disk operations *(15 fixes)*
+- A filesystem bug could freeze SAVE SAMPLE on certain cards/drives and leave the card scrambled.
+- Failing drive or volume scan no longer spins forever at start-up or on media insert.
+- Writing to a full root directory correctly shows a disk error instead of success
+- Failed file-open reports a clean error instead of crashing
+- Fixed stale byte used on Read error on a CD-ROM or a DOS directory — cosmetic
+- Fixed directory cache overflow that could potentially cause a crash when deleting or renaming a MULTI on disk
+- Formatting clears the whole FAT — certain disk sizes used to leave a few stale bytes in the last entry.
+- Foreign FAT32 / MO disks report their free space correctly instead of reading past the sector.
+- Long filename over a disk-API request no longer overruns its buffer.
+- Saving a stereo sample to floppy no longer fails with a bogus copy error.
+- Unusual SCSI transfers and a USB open with no file now return a defined result instead of a leftover value.
 
-### 3 · Sample & wave editing *(7 fixes)*
-- **NORMALISE on a silent/empty sample is safe** — previously it would trigger divide-by-zero into the error screen
-- **Assigning a sample to a zone no longer reports a false "out of memory."**
-- **Joining an L/R pair with the sample in a keygroup's last zone no longer corrupts the memory** 
-- **The sample loop-lock no longer throws a spurious disk-error page** on a second change.
-- **LOAD SAMPLE "override type" actually loads the sample** instead of silently loading nothing.
-- **Internal wave compaction/splitting can't corrupt memory on a failed allocation.**
+### Sample & wave editing *(7 fixes)*
+- NORMALISE on a silent/empty sample is safe — previously it would trigger divide-by-zero into the error screen
+- Assigning a sample to a zone no longer reports a false "out of memory."
+- Joining an L/R pair with the sample in a keygroup's last zone no longer corrupts the memory 
+- The sample loop-lock no longer throws a spurious disk-error page on a second change.
+- LOAD SAMPLE "override type" actually loads the sample instead of silently loading nothing.
+- Internal wave compaction/splitting can't corrupt memory on a failed allocation.
 
-### 4 · Programs, songs, multis & the SET LIST *(9 fixes)*
-- **Copying a PROGRAM when memory is full is now properly handled**
-- **Fixed handling of a missing or deleted song/set item**
-- **SONG DELETE → ALL with no songs reports success instead of a random disk-error** 
-- **The SET LIST part-info field no longer blanks when a multi's 10th part is muted**
-- **Replacing a multi no longer rebinds the wrong song item to the new multi**
-- **Improvements to OS handler that could leave the sample list locked potentially stalling other OS tasks**
-- **Fixed a memory leak with keygroup key-lookup**
+### Programs, songs, multis & the SET LIST *(9 fixes)*
+- Copying a PROGRAM when memory is full is now properly handled
+- Fixed handling of a missing or deleted song/set item
+- SONG DELETE → ALL with no songs reports success instead of a random disk-error 
+- The SET LIST part-info field no longer blanks when a multi's 10th part is muted
+- Replacing a multi no longer rebinds the wrong song item to the new multi
+- Improvements to OS handler that could leave the sample list locked potentially stalling other OS tasks
+- Fixed a memory leak with keygroup key-lookup
 
-### 5 · Front-panel display & editing *(6 fixes)*
-- **Currently selected MIDI filter tab is preseved between UI screen transitions**
-- **The RECORD-page level gauge no longer crashes** after a settings save/reload with the record range at zero.
-- **Renaming an item can't crash** on a failed text load (a stack-balance bug)
-- **Very long or empty names in the display/editors no longer overrun their buffers** which could corrupt nearby data
-- **Stepping a name character past the top of the range no longer wraps to the wrong character**
+### Front-panel display & editing *(6 fixes)*
+- Currently selected MIDI filter tab is preseved between UI screen transitions
+- The RECORD-page level gauge no longer crashes after a settings save/reload with the record range at zero.
+- Renaming an item can't crash on a failed text load (a stack-balance bug)
+- Very long or empty names in the display/editors no longer overrun their buffers which could corrupt nearby data
+- Stepping a name character past the top of the range no longer wraps to the wrong character
 
-### 6 · SysEx / USB — editor & librarian software *(4 fixes)*
-- **Disk free space of 4 GB or more is reported correctly over SysEx**
-- **An Alt-FX "by index" returns the correct item**
-- **A set-list name renamed over SysEx has all trailing spaces trimmed** - previously only the last one got trimmed
-- **A USB file-pair save no longer reports a false failure after a fully successful write**
+### SysEx / USB — editor & librarian software *(4 fixes)*
+- Disk free space of 4 GB or more is reported correctly over SysEx
+- An Alt-FX "by index" returns the correct item
+- A set-list name renamed over SysEx has all trailing spaces trimmed - previously only the last one got trimmed
+- A USB file-pair save no longer reports a false failure after a fully successful write
 
 ---
 
