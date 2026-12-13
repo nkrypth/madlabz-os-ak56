@@ -116,7 +116,7 @@ The whole reconstruction is tested extensively with a 4074 test suite against th
 - The compiler had to run on dosbox with specific memory settings to match the original compiler flush settings
 - I even found evidence that someone hand-edited the compiled code by hand-removing functions but leaving their prologues
 - C++ went through compilation to C first and then to assembler. 
-- During the reconstruction 94 stock OS bugs were identified.  
+- During the reconstruction 94 stock OS bugs were identified.
 
 ## FAQ
 
